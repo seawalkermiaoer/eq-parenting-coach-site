@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高情商育儿教练 — 不吼不叫，用脑科学带娃</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FFF9F5;
+    --card: #FFFFFF;
+    --primary: #E8784A;
+    --primary-light: #FFF0EA;
+    --secondary: #5B8C5A;
+    --secondary-light: #EDF7ED;
+    --text: #2D2D2D;
+    --text-light: #6B6B6B;
+    --text-lighter: #999;
+    --border: #F0E6DE;
+    --shadow: 0 2px 16px rgba(0,0,0,0.06);
+    --shadow-hover: 0 4px 24px rgba(0,0,0,0.10);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Navigation */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,249,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .nav-logo-img { width: 28px; height: 28px; display: block; }
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--primary); }
+  .nav-cta {
+    background: var(--primary);
+    color: #fff !important;
+    padding: 7px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .nav-cta:hover { background: #d4693e; color: #fff !important; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+  }
+
+  /* Sections */
+  section {
+    padding: 80px 24px;
+  }
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .container-wide {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 140px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -160px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,120,74,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+    position: relative;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--primary);
+    position: relative;
+  }
+  .hero h1 em::after {
+    content: '';
+    position: absolute;
+    bottom: 4px; left: 0; right: 0;
+    height: 10px;
+    background: var(--primary-light);
+    z-index: -1;
+    border-radius: 4px;
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 560px;
+    margin: 0 auto 36px;
+    position: relative;
+  }
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    border-radius: 28px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(232,120,74,0.35);
+  }
+  .btn-primary:hover { background: #d4693e; transform: translateY(-1px); }
+  .btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+  }
+  .btn-outline:hover { background: var(--primary-light); }
+
+  .hero-illustration {
+    margin-top: 48px;
+    font-size: 64px;
+    position: relative;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .hero p { font-size: 16px; }
+  }
+
+  /* Section titles */
+  .section-label {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--primary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--text-light);
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  /* Pain Points */
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  .pain-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .pain-card .icon { font-size: 36px; margin-bottom: 16px; }
+  .pain-card h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .pain-card p {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* Principle Banner */
+  .principle-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #d4693e 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 48px 40px;
+    text-align: center;
+    margin: 32px 0;
+  }
+  .principle-banner .chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 20px 0 0;
+  }
+  .principle-banner .chain .arrow { font-size: 18px; opacity: 0.7; }
+  .principle-quote {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-top: 20px;
+    font-style: italic;
+  }
+
+  /* Framework */
+  .framework-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .fw-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .fw-card .layer-num {
+    position: absolute;
+    top: -14px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary);
+    color: #fff;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .fw-card .icon { font-size: 40px; margin: 12px 0 8px; }
+  .fw-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .fw-card .fw-question {
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .fw-card p {
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* How it works - Steps */
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .step-item {
+    display: flex;
+    gap: 20px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .step-num {
+    flex-shrink: 0;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .step-content h4 {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .step-content .step-saying {
+    font-size: 14px;
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .step-content p {
+    font-size: 14px;
+    color: var(--text-light);
+  }
+
+  /* Scenarios */
+  .scenario-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .scenario-tab {
+    padding: 10px 20px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-light);
+  }
+  .scenario-tab:hover { border-color: var(--primary); color: var(--primary); }
+  .scenario-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+  .scenario-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: none;
+  }
+  .scenario-card.active { display: block; }
+  .scenario-inner { padding: 32px; }
+  .scenario-inner h3 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+  .scenario-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 600px) {
+    .scenario-columns { grid-template-columns: 1fr; }
+  }
+  .scenario-col {
+    background: #fafafa;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+  }
+  .scenario-col.before { border-left: 3px solid #e0c8b8; }
+  .scenario-col.after { border-left: 3px solid var(--secondary); }
+  .scenario-col h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .scenario-col.before h4 { color: #b89580; }
+  .scenario-col.after h4 { color: var(--secondary); }
+  .scenario-col .line {
+    font-size: 14px;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    border-radius: 6px;
+    line-height: 1.6;
+  }
+  .scenario-col .line strong { font-size: 12px; margin-right: 6px; }
+  .scenario-col.before .line strong { color: #b89580; }
+  .scenario-col.after .line strong { color: var(--secondary); }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .skill-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .skill-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+  }
+  .skill-card .skill-icon { font-size: 36px; margin-bottom: 12px; }
+  .skill-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+  .skill-card p { font-size: 14px; color: var(--text-light); line-height: 1.7; }
+
+  /* Safety */
+  .safety-section {
+    background: linear-gradient(135deg, #FFF9F5 0%, #F5EFE9 100%);
+    border-radius: var(--radius);
+    padding: 48px 40px;
+    border: 1px solid var(--border);
+  }
+  .safety-section h3 { font-size: 24px; font-weight: 800; margin-bottom: 24px; text-align: center; }
+  .safety-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .safety-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    padding: 18px 20px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .safety-item .safety-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .safety-item .safety-text strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .safety-item .safety-text span { font-size: 13px; color: var(--text-light); }
+
+  /* Truth Bomb */
+  .truth-bomb {
+    text-align: center;
+    padding: 64px 24px;
+  }
+  .truth-bomb blockquote {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text);
+    max-width: 640px;
+    margin: 0 auto;
+    font-style: italic;
+    line-height: 1.6;
+  }
+  .truth-bomb blockquote::before { content: '"'; }
+  .truth-bomb blockquote::after { content: '"'; }
+  .truth-bomb .attribution {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--text-lighter);
+  }
+
+  /* Deploy */
+  .deploy-section {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .deploy-code {
+    background: #1e1e1e;
+    color: #e0e0e0;
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    font-family: "SF Mono", "Fira Code", "Menlo", monospace;
+    font-size: 14px;
+    overflow-x: auto;
+    margin: 16px 0 0;
+    line-height: 1.8;
+    user-select: all;
+  }
+  .deploy-code .cmd { color: #82CFFF; }
+  .deploy-code .comment { color: #6A9955; }
+
+  .deploy-steps-list {
+    list-style: none;
+    padding: 0;
+    margin: 24px 0 0;
+  }
+  .deploy-steps-list li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .deploy-steps-list li:last-child { border-bottom: none; }
+  .deploy-step-num {
+    flex-shrink: 0;
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--secondary-light);
+    color: var(--secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 48px 24px;
+    border-top: 1px solid var(--border);
+    color: var(--text-lighter);
+    font-size: 13px;
+  }
+  footer a { color: var(--primary); text-decoration: none; }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Trust bar */
+  .trust-bar {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+    padding: 40px 24px;
+  }
+  .trust-item {
+    text-align: center;
+  }
+  .trust-item .num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary);
+    display: block;
+  }
+  .trust-item .label {
+    font-size: 13px;
+    color: var(--text-lighter);
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo"><img src="/logo.svg" alt="高情商育儿教练" class="nav-logo-img"> 高情商育儿教练</a>
+    <ul class="nav-links">
+      <li><a href="#why">为什么需要它</a></li>
+      <li><a href="#how">怎么工作</a></li>
+      <li><a href="#scenarios">真实场景</a></li>
+      <li><a href="#safety">安全底线</a></li>
+      <li><a href="#deploy" class="nav-cta">免费使用</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-tag">✨ 基于脑科学与循证育儿</div>
+    <h1>
+      你不需要成为<em>完美父母</em><br>你只需要一个不吼不叫的办法
+    </h1>
+    <p>
+      一个懂脑科学、不评判你、24小时在线的AI育儿伙伴。
+      帮你理解孩子行为背后的原因，再用科学方法一步步解决问题。
+    </p>
+    <div class="hero-buttons">
+      <a href="#deploy" class="btn btn-primary">免费开始使用 →</a>
+      <a href="#how" class="btn btn-outline">先看看它怎么工作</a>
+    </div>
+    <div class="hero-illustration">👨‍👩‍👧‍👦</div>
+  </div>
+</section>
+
+<!-- Trust bar -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="num">10本</span>
+    <span class="label">经典育儿著作知识来源</span>
+  </div>
+  <div class="trust-item">
+    <span class="num">6项</span>
+    <span class="label">核心育儿能力</span>
+  </div>
+  <div class="trust-item">
+    <span class="num">24h</span>
+    <span class="label">随时响应，不评判</span>
+  </div>
+  <div class="trust-item">
+    <span class="num">0元</span>
+    <span class="label">开源免费使用</span>
+  </div>
+</div>
+
+<!-- Why this exists -->
+<section id="why">
+  <div class="container">
+    <div class="section-label">为什么需要它</div>
+    <div class="section-title">你不是一个人</div>
+    <div class="section-subtitle">
+      下面这些场景，你可能都经历过。每个家长都这样，只是没人说。
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card fade-in">
+        <div class="icon">😤</div>
+        <h3>吼完就后悔，下次还是忍不住</h3>
+        <p>孩子磨蹭、哭闹、发脾气，你试过讲道理、试过罚站、试过吼，但问题一次次重演。你知道不该吼，但那一刻真的不知道还能怎么办。</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="icon">😰</div>
+        <h3>书上说的方法，到自己孩子身上就不灵</h3>
+        <p>看了很多育儿书、关注了很多育儿博主，道理都懂，但自己孩子根本不按套路来。你需要的是针对你孩子具体情况的方案，不是通用鸡汤。</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="icon">😞</div>
+        <h3>老人/伴侣总唱反调，你一个人在战斗</h3>
+        <p>"孩子嘛让他看看怎么了""你小时候不也这样过来的"，教育理念冲突让你心力交瘁。你需要一个不站队、帮你统一方向的中间人。</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="icon">😴</div>
+        <h3>深夜崩溃，不知道该问谁</h3>
+        <p>孩子睡了，你刷手机想找答案，看到的却是"这样做毁掉孩子一生"的焦虑文。你需要的不是制造焦虑，而是可执行的下一步。</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="icon">😕</div>
+        <h3>作业战争每天都在上演</h3>
+        <p>一写作业就崩溃、磨蹭、哭。你催得越多，孩子越抗拒。你不知道是该逼还是该放，好像怎么做都不对。</p>
+      </div>
+      <div class="pain-card fade-in">
+        <div class="icon">💔</div>
+        <h3>怕自己变成小时候最讨厌的那种家长</h3>
+        <p>你记得小时候被冤枉、被忽视、被粗暴对待的感觉，发誓不这样对自己的孩子。但你发现自己正在重复那些让你受伤的方式。你想打破这个循环，但不知道该怎么做。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Truth Bomb -->
+<section class="truth-bomb">
+  <div class="container">
+    <blockquote>
+      很多亲子冲突不是孩子不懂道理，而是成人在孩子状态不可用时继续加码。
+    </blockquote>
+    <p class="attribution">— 这句理解，可能会改变你处理每一次冲突的方式</p>
+  </div>
+</section>
+
+<!-- What it is -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="section-title" style="text-align:center;">它不是什么"管教神器"，它是一套科学顺序</div>
+    <div style="text-align:center; margin-bottom:32px; color: var(--text-light);">
+      大多数亲子问题，不是"管得不够"，而是处理顺序错了。
+    </div>
+    <div class="principle-banner">
+      <p style="font-size: 17px; font-weight: 600; opacity: 0.9;">处理亲子问题的正确顺序：</p>
+      <div class="chain">
+        <span>🧠 先稳状态</span>
+        <span class="arrow">→</span>
+        <span>🤝 再修关系</span>
+        <span class="arrow">→</span>
+        <span>📐 再谈规则</span>
+        <span class="arrow">→</span>
+        <span>📝 最后安排任务</span>
+      </div>
+      <p class="principle-quote">顺序一错，全盘卡死。顺序对了，80% 的问题自动消失。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Framework -->
+<section id="how" style="padding-top: 0;">
+  <div class="container">
+    <div class="section-label">它怎么工作</div>
+    <div class="section-title">四层诊断：把问题看透再动手</div>
+    <div class="section-subtitle">
+      每次你描述一个育儿困扰，它会从四层来诊断，从内到外找到真正卡住的那一层——而不是只盯着表面的"不听话"。
+    </div>
+    <div class="framework-cards">
+      <div class="fw-card fade-in">
+        <div class="layer-num">1</div>
+        <div class="icon">📏</div>
+        <h4>发展层</h4>
+        <div class="fw-question">"这个年龄正常吗？"</div>
+        <p>先搞清楚：你所担心的事，是不是孩子这个年龄本来就该经历的？很多焦虑，来自用大人标准要求孩子。</p>
+      </div>
+      <div class="fw-card fade-in">
+        <div class="layer-num">2</div>
+        <div class="icon">🌡️</div>
+        <h4>状态层</h4>
+        <div class="fw-question">"孩子现在能听进去吗？"</div>
+        <p>孩子哭闹、暴怒、过度兴奋时，"楼上大脑"是断线的。此时讲道理 = 对着一扇关上的门大喊。</p>
+      </div>
+      <div class="fw-card fade-in">
+        <div class="layer-num">3</div>
+        <div class="icon">💛</div>
+        <h4>关系层</h4>
+        <div class="fw-question">"孩子信任我吗？"</div>
+        <p>如果孩子觉得你只会批评和惩罚，他不会跟你说真话。信任是所有教育的前提。</p>
+      </div>
+      <div class="fw-card fade-in">
+        <div class="layer-num">4</div>
+        <div class="icon">🎯</div>
+        <h4>行动层</h4>
+        <div class="fw-question">"第一步做什么？"</div>
+        <p>前三个问题解决了，行动才是有效的。给一个30秒就能开始的最小第一步，而不是一个宏伟计划。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="section-title" style="text-align:center; margin-bottom:32px;">每次对话，它会带你走这五步</div>
+    <div class="steps-list">
+      <div class="step-item fade-in">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>四层诊断，找到真正卡住的那一层</h4>
+          <p class="step-saying">"这不是简单的磨蹭，而是孩子的状态层卡住了——他已经在课堂上消耗了所有自控力。"</p>
+          <p>不是"懒"、"笨"、"不自律"，而是帮你看到孩子行为背后真正的原因。</p>
+        </div>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>先稳状态：帮孩子"合上盖子"</h4>
+          <p class="step-saying">"先连接，再引导。情绪平复后，楼上大脑才能重新工作。"</p>
+          <p>教你和孩子一起做恢复动作——3次慢呼吸、喝水、离开刺激源3分钟——不急着教育，先让孩子能听进去。</p>
+        </div>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>Plan B 协作：把控制变成合作</h4>
+          <p class="step-saying">"我们一起想一个办法，既能让你玩得开心，又能保证作业先写完，好吗？"</p>
+          <p>三步协作法：先共情让孩子说 → 表达你的担心 → 邀请一起想办法。规则是商量出来的，不是吼出来的。</p>
+        </div>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>最小行动：30秒就能开始的第一步</h4>
+          <p class="step-saying">"只打开作业本看一眼日期就行——做到了我们就击个掌。"</p>
+          <p>不要求孩子"从此自觉写作业"，而是给一个足够小的起点。小到不可能失败，才有动量。</p>
+        </div>
+      </div>
+      <div class="step-item fade-in">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>一周微循环：只改一个点，观察一周</h4>
+          <p class="step-saying">"三分教，七分等。教一遍，等三天，再观察。"</p>
+          <p>每周只盯着一个指标改善，不乱铺摊子。每周复盘三问：什么有效？哪里太难？下周缩小还是升级？</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scenarios -->
+<section id="scenarios">
+  <div class="container">
+    <div class="section-label">真实场景</div>
+    <div class="section-title">从吼叫到协作，看看差别在哪</div>
+    <div class="section-subtitle">
+      下面是三个家长最常见的崩溃场景，看看它怎么把"死局"变成"出路"。
+    </div>
+
+    <div class="scenario-tabs">
+      <button class="scenario-tab active" onclick="switchScenario(0)">📝 写作业崩溃</button>
+      <button class="scenario-tab" onclick="switchScenario(1)">😤 磨蹭拖延</button>
+      <button class="scenario-tab" onclick="switchScenario(2)">💢 发脾气哭闹</button>
+    </div>
+
+    <!-- Scenario 0 -->
+    <div class="scenario-card active" id="scenario-0">
+      <div class="scenario-inner">
+        <h3>场景：孩子一坐到书桌前就哭，说"我不会"</h3>
+        <p style="color: var(--text-light); font-size:14px; margin-bottom:20px;">7岁男孩，每天写作业都要哭一场。妈妈试过陪着、试过让他自己写、试过奖励贴纸，都不管用。越催越抗拒。</p>
+        <div class="scenario-columns">
+          <div class="scenario-col before">
+            <h4>❌ 常见做法（很多家长这样）</h4>
+            <div class="line"><strong>妈妈：</strong>"快写！别磨蹭了，写完给你看动画片。"</div>
+            <div class="line"><strong>孩子：</strong>（哭着）"我不会……太多了……"</div>
+            <div class="line"><strong>妈妈：</strong>"你还没看就说不会？先写！"</div>
+            <div class="line"><strong>孩子：</strong>（更大声哭，摔笔）</div>
+            <div class="line"><strong>妈妈：</strong>"你再这样我真生气了！"</div>
+            <div class="line" style="color: var(--text-lighter); font-style:italic; font-size:13px;">→ 结果：母子都崩溃，作业没写，关系更僵。</div>
+          </div>
+          <div class="scenario-col after">
+            <h4>✅ 教练给出的方案</h4>
+            <div class="line"><strong>诊断：</strong>不是懒，是状态层卡住了。孩子在学校已经耗尽了自控力，回到家"楼下大脑"接管，面对作业产生恐惧反应。</div>
+            <div class="line"><strong>先稳状态：</strong>"我看到你很难受。在学校待了一整天很累了对吗？我们先喝口水，做三次深呼吸。"</div>
+            <div class="line"><strong>最小行动：</strong>"咱们只做一件事——把作业本翻开，看一眼第一题是什么。看完就行，然后休息。"</div>
+            <div class="line"><strong>Plan B：</strong>"我们一起想个办法：先做最简单的，还是先把最难的处理掉？你来选。"</div>
+            <div class="line" style="color: var(--secondary); font-style:italic; font-size:13px;">→ 结果：孩子情绪平复后自己开始写，一周后哭闹频率减半。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario 1 -->
+    <div class="scenario-card" id="scenario-1">
+      <div class="scenario-inner">
+        <h3>场景：早上出门永远在催，每天都迟到</h3>
+        <p style="color: var(--text-light); font-size:14px; margin-bottom:20px;">5岁女孩，早上穿衣服能磨蹭20分钟。妈妈从7点催到7点40，每天出门都是一场战争。</p>
+        <div class="scenario-columns">
+          <div class="scenario-col before">
+            <h4>❌ 常见做法</h4>
+            <div class="line"><strong>妈妈：</strong>"快点！要迟到了！你怎么每天都这么慢！"</div>
+            <div class="line"><strong>孩子：</strong>（继续玩衣服上的扣子）</div>
+            <div class="line"><strong>妈妈：</strong>"你再不动我就先走了！"</div>
+            <div class="line"><strong>孩子：</strong>（大哭）"不要！等我！"</div>
+            <div class="line" style="color: var(--text-lighter); font-style:italic; font-size:13px;">→ 结果：孩子被吓哭，妈妈内疚，迟到照旧。</div>
+          </div>
+          <div class="scenario-col after">
+            <h4>✅ 教练给出的方案</h4>
+            <div class="line"><strong>诊断：</strong>5岁孩子的时间概念还在发展层，不是故意拖延。需要把抽象时间变成孩子能理解的规则。</div>
+            <div class="line"><strong>Plan B 协作：</strong>"我们来玩个游戏——妈妈放一首歌，歌放完之前穿好衣服，就是速度小冠军。你觉得哪首歌合适？"</div>
+            <div class="line"><strong>最小行动：</strong>前一晚让孩子自己选好第二天衣服，减少早上决策负担。</div>
+            <div class="line"><strong>一周微循环：</strong>本周只观察"早上哭没哭"一个指标，不看迟到。</div>
+            <div class="line" style="color: var(--secondary); font-style:italic; font-size:13px;">→ 结果：一周后早上不再哭了，出门时间自然缩短了15分钟。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenario 2 -->
+    <div class="scenario-card" id="scenario-2">
+      <div class="scenario-inner">
+        <h3>场景：公共场合突然发脾气，怎么都哄不住</h3>
+        <p style="color: var(--text-light); font-size:14px; margin-bottom:20px;">4岁男孩，在商场因为不给买玩具当众躺地大哭。周围人都在看，妈妈脸都红了。</p>
+        <div class="scenario-columns">
+          <div class="scenario-col before">
+            <h4>❌ 常见做法</h4>
+            <div class="line"><strong>妈妈：</strong>"别哭了！这么多人看着呢！起来！"</div>
+            <div class="line"><strong>孩子：</strong>（哭得更大声，踢腿）</div>
+            <div class="line"><strong>妈妈：</strong>"你再不起来我就走了，你自己在这儿哭吧。"</div>
+            <div class="line"><strong>孩子：</strong>（惊恐地爬起来追，但一路抽泣）</div>
+            <div class="line" style="color: var(--text-lighter); font-style:italic; font-size:13px;">→ 结果：孩子感觉自己被抛弃，下一次可能哭得更厉害。</div>
+          </div>
+          <div class="scenario-col after">
+            <h4>✅ 教练给出的方案</h4>
+            <div class="line"><strong>诊断：</strong>4岁孩子的"楼上大脑"还在发育中，想要的东西得不到时，楼下大脑直接接管。不是故意让你丢脸。</div>
+            <div class="line"><strong>先稳状态：</strong>蹲下来，平视孩子，压低声音："我知道你特别想要那个玩具，不能买真的很难过。"（先连接，不说教）</div>
+            <div class="line"><strong>Plan B 协作：</strong>"我们先记在手机备忘录里，回家看看你的玩具心愿单，生日的时候可以选一个，好吗？"</div>
+            <div class="line"><strong>最小行动：</strong>"现在我们先离开这里，去那边看看小金鱼，好吗？"（转移环境，帮大脑切换）</div>
+            <div class="line" style="color: var(--secondary); font-style:italic; font-size:13px;">→ 结果：2分钟后孩子平静下来，甚至自己说"那等我生日再买"。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Skills -->
+<section>
+  <div class="container">
+    <div class="section-label">它能帮你做什么</div>
+    <div class="section-title">六大能力，覆盖你90%的育儿困扰</div>
+    <div class="section-subtitle">
+      这些不是"大学问"，是你今晚就能用的东西。
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🧠</div>
+        <h4>脑科学与状态调节</h4>
+        <p>用"楼上/楼下大脑"的模型帮你理解孩子为什么突然失控，以及不同年龄段怎么帮孩子恢复平静。知道了"翻盖子"的原理，你再也不会在孩子情绪失控时讲道理了。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">💬</div>
+        <h4>沟通话术速查</h4>
+        <p>7个高频冲突场景的对话对照——"不要这样说"vs"试着这样说"。你不需要背，每次遇到类似场景，它能直接给你对话脚本。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🎭</div>
+        <h4>情绪教练</h4>
+        <p>Gottman情绪教练五步法，教你做孩子的"情绪翻译官"而不是"情绪镇压者"。包括那句改变无数家长的核心比喻："跳进洞里陪孩子，而不是站在洞口喊他上来"。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🤝</div>
+        <h4>协作规则</h4>
+        <p>把"你给我听话"变成"我们一起商量"。用 Plan B 协作三步法设计规则——底线不可破，但执行方式可以商量。咬住底线，放大自由。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">📋</div>
+        <h4>习惯养成</h4>
+        <p>好习惯六步法 + 目标倒推法。不是"每天打卡21天"，而是设计足够小的起点，绑在现有习惯上，完成后即时庆祝。"三分教，七分等"——教一遍，等三天。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <div class="skill-icon">🌱</div>
+        <h4>家长自我成长</h4>
+        <p>每日能量自检、冲突后修复四步、打破代际循环三问。你不是育儿机器，你也需要被支持。"做园丁，不做木匠"——你不是在雕刻一件作品，而是在浇灌一个人。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Knowledge Sources -->
+<section style="padding-top: 0;">
+  <div class="container">
+    <div class="section-title" style="text-align:center; margin-bottom:12px;">知识来源：不是谁的个人经验，是10本经典的融合</div>
+    <p style="text-align:center; color: var(--text-light); margin-bottom:32px;">
+      它把以下这些书里最核心的方法论提取出来，变成你可以直接对话获取的方案：
+    </p>
+    <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center; max-width:750px; margin: 0 auto;">
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Siegel《全脑教养法》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Greene《暴脾气小孩》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Gottman《培养高情商孩子》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Faber《如何说孩子才会听》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Fogg《福格行为模型》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">李浩英《高情商父母修习课》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Beal《强力大脑课堂》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">Kail《儿童与儿童发展》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">李浩英《中小学生自我管理手账》</span>
+      <span style="background:#fff; padding:6px 14px; border-radius:20px; font-size:13px; border:1px solid var(--border); color: var(--text-light);">李鹏伟/蒋兴伦《亲子习惯养成手账》</span>
+    </div>
+  </div>
+</section>
+
+<!-- Safety -->
+<section id="safety">
+  <div class="container">
+    <div class="section-label">安全底线</div>
+    <div class="section-title">知道什么不该做，比知道什么能做什么更重要</div>
+    <div class="section-subtitle">
+      一个负责任的育儿助手，第一件事是告诉你"这不归我管"。下面这些情况，它会直接拒绝并建议你找专业帮助——这不是冷漠，是专业。
+    </div>
+    <div class="safety-section">
+      <h3>🛡️ 它不会做的事</h3>
+      <div class="safety-grid">
+        <div class="safety-item">
+          <div class="safety-icon">🏥</div>
+          <div class="safety-text">
+            <strong>不诊断医学/心理问题</strong>
+            <span>不会判断孩子是否有ADHD、抑郁、焦虑、自闭症等，这不是它的职责。</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <div class="safety-icon">🚨</div>
+          <div class="safety-text">
+            <strong>不处理危机信号</strong>
+            <span>遇到自伤、伤人、严重拒学、长期失眠、进食问题等，会建议寻求专业干预。</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <div class="safety-icon">💊</div>
+          <div class="safety-text">
+            <strong>不推荐药物或保健品</strong>
+            <span>不会建议任何药物、保健品、医学治疗方案。</span>
+          </div>
+        </div>
+        <div class="safety-item">
+          <div class="safety-icon">✋</div>
+          <div class="safety-text">
+            <strong>不提供惩罚/威胁/控制话术</strong>
+            <span>如果你只想要让孩子"立刻服从"的手段，它不会帮你。它的目标是长期的关系修复，不是短期镇压。</span>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:32px; color: var(--text-light); font-size:14px;">
+        如果你遇到以上任何情况，建议联系儿童心理医生、学校心理咨询师或拨打心理援助热线。
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Deploy -->
+<section id="deploy">
+  <div class="container">
+    <div class="section-label">开始使用</div>
+    <div class="section-title">免费部署，三步搞定</div>
+    <div class="section-subtitle">
+      开源、免费、一条命令安装。你需要先有 OpenClaw 平台，然后就可以了。
+    </div>
+
+    <div class="deploy-section">
+      <ol class="deploy-steps-list">
+        <li>
+          <span class="deploy-step-num">1</span>
+          <div>
+            <strong>安装 OpenClaw 平台</strong>
+            <p style="font-size:14px; color: var(--text-light); margin-top:4px;">
+              访问 <a href="https://github.com/openclaw/openclaw" target="_blank" style="color: var(--primary);">github.com/openclaw/openclaw</a> 按照指引安装。这是运行智能体的基础平台。
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="deploy-step-num">2</span>
+          <div>
+            <strong>一条命令安装育儿教练</strong>
+            <p style="font-size:14px; color: var(--text-light); margin-top:4px;">
+              在 OpenClaw 中输入以下命令：
+            </p>
+            <div class="deploy-code"><span class="cmd">install agent</span> https://github.com/seawalkermiaoer/eq-parenting-agent</div>
+          </div>
+        </li>
+        <li>
+          <span class="deploy-step-num">3</span>
+          <div>
+            <strong>开始第一次对话</strong>
+            <p style="font-size:14px; color: var(--text-light); margin-top:4px;">
+              告诉它你的孩子多大、最近遇到了什么困扰。它会先了解你的情况，然后带你去解决。
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <div style="text-align:center; margin-top:40px;">
+      <p style="font-size:15px; color: var(--text-light); margin-bottom:8px;">首次启动后，它会自动：</p>
+      <p style="font-size:14px; color: var(--text-lighter);">✅ 读取人格配置，确认自己是怎样的育儿伙伴</p>
+      <p style="font-size:14px; color: var(--text-lighter);">✅ 读取用户画像（首次为空白，通过对话逐步了解你家的情况）</p>
+      <p style="font-size:14px; color: var(--text-lighter);">✅ 记住你们之间的每一次交流和进展</p>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a href="https://github.com/seawalkermiaoer/eq-parenting-agent" target="_blank" class="btn btn-outline">查看 GitHub 仓库 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0;">
+  <div class="container">
+    <div class="section-title" style="text-align:center; margin-bottom:32px;">你可能会问</div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="skill-card fade-in">
+        <h4>💬 这跟看育儿书、关注育儿博主有什么区别？</h4>
+        <p>书和博主给的是通用建议，它给你的是针对你孩子年龄、性格、具体场景的个性化方案。而且它不是一次性答案——它会跟踪你的执行情况，每周帮你复盘调整。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>💬 我孩子的情况很特殊，它能理解吗？</h4>
+        <p>你描述得越具体，它给出的方案越贴合。它不是套模板，而是用四层诊断框架分析你的具体情况。如果你补充了关键信息，它会更新诊断，而不是一条路走到黑。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>💬 我家人（老人/伴侣）教育方式跟我不一样怎么办？</h4>
+        <p>它会教你一套"把反对者拉进协作"的方法：先共情对方的出发点，找到共同目标，再一起商量方案。底线不让，但执行方式可以协商。而且它绝不会在孩子面前站队。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>💬 我需要学什么脑科学知识才能用吗？</h4>
+        <p>不需要。它会用你能听懂的语言解释"楼上大脑""翻盖子"这些概念——你不需要任何心理学背景，它会把专业理论翻译成你和孩子都能直接用的东西。</p>
+      </div>
+      <div class="skill-card fade-in">
+        <h4>💬 免费的东西，质量有保障吗？</h4>
+        <p>开源 ≠ 低质量。它的知识来源是10本经过学术验证的经典育儿著作（Siegel、Gottman、Greene、Fogg等），不是自媒体拼凑的育儿鸡汤。MIT许可证开源，你可以查看全部底层配置。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <p>🧠 高情商育儿教练 · 基于脑科学与循证育儿</p>
+    <p style="margin-top:8px;">
+      <a href="https://github.com/seawalkermiaoer/eq-parenting-agent" target="_blank">GitHub</a>
+      &nbsp;·&nbsp; MIT License
+      &nbsp;·&nbsp; 开源免费
+    </p>
+    <p style="margin-top:20px; color: var(--text-lighter); font-size:12px;">
+      本项目不提供医学诊断、心理治疗或危机干预。如您的孩子出现自伤、伤人、严重拒学、进食问题等情况，请立即寻求专业帮助。
+    </p>
+  </div>
+</footer>
+
+<script>
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Scenario tabs
+function switchScenario(index) {
+  document.querySelectorAll('.scenario-card').forEach((card, i) => {
+    card.classList.toggle('active', i === index);
+  });
+  document.querySelectorAll('.scenario-tab').forEach((tab, i) => {
+    tab.classList.toggle('active', i === index);
+  });
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
